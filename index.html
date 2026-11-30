@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>우리 반 발표자 & 순서 추첨기</title>
+  <style>
+    :root {
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      --accent: #4f46e5;
+      --accent-hover: #4338ca;
+      --accent-soft: #eef2ff;
+      --accent-border: #c7d2fe;
+
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --rose: #e11d48;
+      --rose-soft: #fff1f2;
+      --sky: #0284c7;
+      --sky-soft: #f0f9ff;
+
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px -6px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 18px 40px -12px rgba(79, 70, 229, 0.22);
+
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+    }
+
+    body {
+      font-family: "Pretendard", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top right, #e0e7ff 0%, #f1f5f9 42%, #f8fafc 100%);
+      color: var(--text-primary);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 전체 레이아웃 */
+    .app-shell {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 20px 24px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-height: 100vh;
+    }
+
+    /* 상단 헤더 */
+    .app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #4f46e5 0%, #2563eb 100%);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-size: 1.6rem;
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.28);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: clamp(1.25rem, 2vw, 1.65rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .brand-subtitle {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* 공용 버튼 */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.98rem;
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, color 0.16s ease;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px) scale(0.99);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #4f46e5 0%, #2563eb 100%);
+      color: #ffffff;
+      box-shadow: 0 8px 20px -4px rgba(79, 70, 229, 0.42);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: linear-gradient(135deg, #4338ca 0%, #1d4ed8 100%);
+      box-shadow: 0 10px 24px -4px rgba(79, 70, 229, 0.52);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--bg-subtle);
+      border-color: #94a3b8;
+    }
+
+    .btn-ghost {
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border-color: var(--border);
+      font-size: 0.9rem;
+      padding: 8px 13px;
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      background: #e2e8f0;
+      color: var(--text-primary);
+    }
+
+    .btn-danger-soft {
+      background: var(--rose-soft);
+      color: var(--rose);
+      border-color: #fecdd3;
+    }
+
+    .btn-danger-soft:hover:not(:disabled) {
+      background: #ffe4e6;
+      border-color: #fda4af;
+    }
+
+    .btn-sound-on {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border-color: #a7f3d0;
+    }
+
+    .btn-sound-off {
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      border-color: var(--border-strong);
+    }
+
+    .btn-cta-xl {
+      font-size: clamp(1.2rem, 1.8vw, 1.45rem);
+      padding: 16px 36px;
+      border-radius: 16px;
+      letter-spacing: -0.01em;
+    }
+
+    /* 메인 2단 그리드 */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 22px;
+      align-items: start;
+      flex: 1;
+    }
+
+    /* 카드 공통 */
+    .panel-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: 22px;
+    }
+
+    /* 좌측 사이드바: 명단 입력 및 설정 */
+    .sidebar-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      position: sticky;
+      top: 20px;
+    }
+
+    .panel-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .panel-heading h2 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .save-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--emerald);
+      background: var(--emerald-soft);
+      border: 1px solid #a7f3d0;
+      padding: 3px 10px;
+      border-radius: 999px;
+      transition: opacity 0.25s ease;
+    }
+
+    .roster-stats {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+
+    .stat-pill strong {
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .stat-pill.remaining strong {
+      color: var(--emerald);
+    }
+
+    .roster-label {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .roster-textarea {
+      width: 100%;
+      min-height: 230px;
+      max-height: 360px;
+      resize: vertical;
+      padding: 14px 16px;
+      font-family: inherit;
+      font-size: 1.08rem;
+      line-height: 1.65;
+      color: var(--text-primary);
+      background: var(--bg-subtle);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      outline: none;
+      transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .roster-textarea:focus {
+      background: #ffffff;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12);
+    }
+
+    .roster-textarea::placeholder {
+      color: #94a3b8;
+    }
+
+    .roster-quick-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .roster-quick-actions .btn {
+      flex: 1;
+    }
+
+    /* 체크박스 옵션 박스 */
+    .options-box {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 14px 16px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      user-select: none;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .checkbox-hint {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-left: auto;
+    }
+
+    /* 우측 메인 스테이지 영역 */
+    .stage-column {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    /* 모드 전환 탭 */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 8px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mode-tab-btn {
+      border: none;
+      background: transparent;
+      border-radius: 16px;
+      padding: 14px 20px;
+      font-family: inherit;
+      font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+      font-weight: 800;
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .mode-tab-btn:hover:not(.active) {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .mode-tab-btn.active {
+      background: linear-gradient(135deg, #4f46e5 0%, #2563eb 100%);
+      color: #ffffff;
+      box-shadow: 0 8px 18px -4px rgba(79, 70, 229, 0.36);
+    }
+
+    /* 메인 디스플레이 카드 */
+    .main-display-card {
+      position: relative;
+      overflow: hidden;
+      min-height: 500px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 32px;
+    }
+
+    .confetti-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .mode-panel {
+      display: none;
+      flex-direction: column;
+      gap: 24px;
+      flex: 1;
+      position: relative;
+      z-index: 2;
+    }
+
+    .mode-panel.active {
+      display: flex;
+    }
+
+    /* [한 명씩 뽑기] 스테이지 */
+    .single-stage-box {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
+      border: 2px solid var(--accent-border);
+      border-radius: 22px;
+      padding: 36px 28px;
+      min-height: 290px;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+    }
+
+    .single-stage-box.spinning {
+      border-color: #6366f1;
+      box-shadow: 0 0 0 6px rgba(99, 102, 241, 0.14);
+    }
+
+    .single-stage-box.winner {
+      background: linear-gradient(180deg, #eef2ff 0%, #e0e7ff 100%);
+      border-color: var(--accent);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .stage-status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 18px;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 800;
+      background: #ffffff;
+      color: var(--accent);
+      border: 1.5px solid var(--accent-border);
+      margin-bottom: 18px;
+      letter-spacing: -0.01em;
+    }
+
+    .single-stage-box.winner .stage-status-badge {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .winner-name-slot {
+      font-size: clamp(3rem, 7.5vw, 6.2rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      color: var(--text-primary);
+      word-break: keep-all;
+      min-height: 1.2em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s ease, color 0.15s ease;
+    }
+
+    .winner-name-slot.placeholder {
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .winner-name-slot.rolling {
+      color: var(--accent);
+      transform: scale(1.04);
+    }
+
+    .winner-name-slot.pop-in {
+      color: #312e81;
+      animation: winnerPop 0.5s cubic-bezier(0.22, 1.28, 0.36, 1) forwards;
+    }
+
+    @keyframes winnerPop {
+      0% { transform: scale(0.75); opacity: 0.5; }
+      60% { transform: scale(1.1); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* 발표 질문/미션 카드 */
+    .question-box {
+      width: 100%;
+      margin-top: 24px;
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 24px;
+      text-align: left;
+      box-shadow: var(--shadow-sm);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .question-box.hidden {
+      display: none;
+    }
+
+    .question-box-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .question-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .question-label {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text-secondary);
+    }
+
+    .category-badge {
+      font-size: 0.88rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .category-badge[data-cat="인문/사회"] {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .category-badge[data-cat="과학/기술"] {
+      background: var(--sky-soft);
+      color: var(--sky);
+    }
+
+    .category-badge[data-cat="창의/토론"] {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .category-badge[data-cat="아이스브레이킹"] {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+    }
+
+    .question-text {
+      font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.45;
+      word-break: keep-all;
+    }
+
+    /* 액션 바 */
+    .stage-action-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .shortcut-hint {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .shortcut-hint kbd {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-family: inherit;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    /* 당첨 기록 영역 */
+    .history-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .history-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .history-header h3 {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .history-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      min-height: 36px;
+      align-items: center;
+    }
+
+    .history-empty {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
+    .history-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .history-chip .chip-num {
+      display: inline-grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .history-chip.latest {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #312e81;
+    }
+
+    /* [전체 순서 정하기] 패널 */
+    .order-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-bottom: 16px;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .order-toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .order-toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .order-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+      align-content: start;
+      flex: 1;
+    }
+
+    .order-grid.with-questions {
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    }
+
+    .order-empty-state {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 64px 20px;
+      background: var(--bg-subtle);
+      border: 2px dashed var(--border-strong);
+      border-radius: 20px;
+      color: var(--text-muted);
+      gap: 10px;
+    }
+
+    .order-empty-state .empty-emoji {
+      font-size: 2.8rem;
+    }
+
+    .order-empty-state p {
+      font-size: 1.15rem;
+      font-weight: 600;
+    }
+
+    .order-card {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 16px 18px;
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .order-card:hover {
+      border-color: var(--accent-border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .order-card-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .order-rank {
+      min-width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 1.15rem;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .order-card.rank-1 .order-rank {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    }
+
+    .order-card.rank-2 .order-rank {
+      background: linear-gradient(135deg, #64748b 0%, #475569 100%);
+    }
+
+    .order-card.rank-3 .order-rank {
+      background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
+    }
+
+    .order-name {
+      font-size: clamp(1.2rem, 1.8vw, 1.55rem);
+      font-weight: 800;
+      color: var(--text-primary);
+      word-break: keep-all;
+    }
+
+    .order-question {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      line-height: 1.45;
+    }
+
+    .order-question strong {
+      color: var(--accent);
+      margin-right: 4px;
+    }
+
+    /* 알림 토스트 */
+    .toast-container {
+      position: fixed;
+      bottom: 26px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 13px 24px;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 700;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 100;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .toast-container.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .toast-container.error {
+      background: var(--rose);
+    }
+
+    .toast-container.success {
+      background: var(--emerald);
+    }
+
+    /* 반응형 대응 */
+    @media (max-width: 1024px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar-panel {
+        position: static;
+      }
+
+      .roster-textarea {
+        min-height: 150px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .app-shell {
+        padding: 14px 14px 28px;
+      }
+
+      .app-header {
+        padding: 14px 16px;
+      }
+
+      .main-display-card {
+        padding: 20px 16px;
+        min-height: 420px;
+      }
+
+      .single-stage-box {
+        padding: 26px 16px;
+      }
+
+      .btn-cta-xl {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 상단 헤더 -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🎤</div>
+        <div>
+          <h1 class="brand-title">우리 반 발표자 &amp; 순서 추첨기</h1>
+          <p class="brand-subtitle">공정하고 즐거운 교실 발표 진행 도우미</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" id="soundToggleBtn" class="btn btn-sound-on" aria-pressed="true">
+          <span id="soundIcon">🔊</span>
+          <span id="soundLabel">효과음 켜짐</span>
+        </button>
+        <button type="button" id="resetHistoryBtn" class="btn btn-danger-soft">
+          ↺ 기록 초기화
+        </button>
+        <button type="button" id="fullscreenBtn" class="btn btn-secondary" title="프로젝터/대형 화면용 전체화면 전환">
+          ⛶ 전체화면
+        </button>
+      </div>
+    </header>
+
+    <!-- 메인 워크스페이스 (좌: 명단/설정, 우: 모드 탭 & 디스플레이) -->
+    <main class="workspace-grid">
+      <!-- 좌측 사이드바 -->
+      <aside class="panel-card sidebar-panel">
+        <div class="panel-heading">
+          <h2>📋 학생 명단</h2>
+          <span id="saveIndicator" class="save-badge">자동 저장됨</span>
+        </div>
+
+        <div class="roster-stats" aria-live="polite">
+          <span class="stat-pill">전체 <strong id="totalCount">0</strong>명</span>
+          <span class="stat-pill remaining">남은 인원 <strong id="remainingCount">0</strong>명</span>
+        </div>
+
+        <form id="drawForm" novalidate>
+          <label for="studentInput" class="roster-label">
+            이름을 줄바꿈 또는 쉼표(,)로 구분해 입력하세요
+          </label>
+          <textarea
+            id="studentInput"
+            class="roster-textarea"
+            placeholder="예)&#10;김민준&#10;이서연&#10;박도윤, 최지우, 정하은"
+            spellcheck="false"
+          ></textarea>
+
+          <div class="roster-quick-actions">
+            <button type="button" id="sampleRosterBtn" class="btn btn-ghost">✨ 예시 명단</button>
+            <button type="button" id="clearRosterBtn" class="btn btn-ghost">🗑 명단 비우기</button>
+          </div>
+
+          <div class="options-box" style="margin-top: 16px;">
+            <label class="checkbox-row">
+              <input type="checkbox" id="excludePickedCheckbox" checked />
+              <span>이미 뽑힌 학생 제외</span>
+            </label>
+
+            <label class="checkbox-row">
+              <input type="checkbox" id="dedupeCheckbox" checked />
+              <span>중복 이름 제거</span>
+              <span id="dupRemovedBadge" class="checkbox-hint"></span>
+            </label>
+          </div>
+        </form>
+      </aside>
+
+      <!-- 우측 메인 스테이지 -->
+      <section class="stage-column">
+        <!-- 모드 전환 탭 -->
+        <nav class="mode-tabs" role="tablist" aria-label="추첨 모드 선택">
+          <button
+            type="button"
+            role="tab"
+            id="tabSingle"
+            class="mode-tab-btn active"
+            data-mode="single"
+            aria-selected="true"
+            aria-controls="panelSingle"
+          >
+            🎯 한 명씩 뽑기
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tabOrder"
+            class="mode-tab-btn"
+            data-mode="order"
+            aria-selected="false"
+            aria-controls="panelOrder"
+          >
+            🔀 전체 순서 정하기
+          </button>
+        </nav>
+
+        <!-- 메인 디스플레이 카드 -->
+        <div class="panel-card main-display-card">
+          <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+          <!-- 모드 1: 한 명씩 뽑기 -->
+          <div id="panelSingle" class="mode-panel active" role="tabpanel" aria-labelledby="tabSingle">
+            <div id="singleStageBox" class="single-stage-box">
+              <div id="stageStatusBadge" class="stage-status-badge">추첨 대기 중</div>
+              <div id="winnerDisplay" class="winner-name-slot placeholder" aria-live="assertive">
+                아래 버튼을 눌러 발표자를 뽑아보세요!
+              </div>
+
+              <!-- 발표 질문/미션 표시 영역 -->
+              <div id="questionBox" class="question-box hidden">
+                <div class="question-box-header">
+                  <div class="question-meta">
+                    <span class="question-label">💡 발표 질문 / 미션</span>
+                    <span id="questionCategory" class="category-badge">카테고리</span>
+                  </div>
+                  <button type="button" id="rerollQuestionBtn" class="btn btn-ghost">
+                    🔄 질문만 다시 뽑기
+                  </button>
+                </div>
+                <p id="questionText" class="question-text"></p>
+              </div>
+            </div>
+
+            <div class="stage-action-bar">
+              <button type="submit" form="drawForm" id="pickOneBtn" class="btn btn-primary btn-cta-xl">
+                🎲 발표자 뽑기!
+              </button>
+            </div>
+            <p class="shortcut-hint">
+              단축키: <kbd>Space</kbd> 키를 눌러 바로 추첨할 수 있습니다 (명단 입력 중 제외)
+            </p>
+          </div>
+
+          <!-- 모드 2: 전체 순서 정하기 -->
+          <div id="panelOrder" class="mode-panel" role="tabpanel" aria-labelledby="tabOrder">
+            <div class="order-toolbar">
+              <div class="order-toolbar-left">
+                <button type="button" id="shuffleOrderBtn" class="btn btn-primary btn-cta-xl" style="padding: 13px 26px; font-size: 1.15rem;">
+                  🔀 전체 순서 섞기
+                </button>
+                <button type="button" id="copyOrderBtn" class="btn btn-secondary" disabled>
+                  📋 순서 복사하기
+                </button>
+              </div>
+
+              <div class="order-toolbar-right">
+                <label class="checkbox-row" style="font-size: 0.94rem;">
+                  <input type="checkbox" id="assignOrderQuestionsCheckbox" />
+                  <span>각 학생에게 발표 질문도 함께 배정</span>
+                </label>
+              </div>
+            </div>
+
+            <div id="orderResultGrid" class="order-grid" aria-live="polite">
+              <div class="order-empty-state">
+                <div class="empty-emoji">📋</div>
+                <p>'전체 순서 섞기' 버튼을 누르면 모든 학생의 발표 순서가 무작위로 배정됩니다.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 뽑힌 학생 기록 (한 명씩 뽑기용) -->
+        <section id="historySection" class="history-panel" aria-label="발표자 추첨 기록">
+          <div class="history-header">
+            <h3>🏆 뽑힌 발표자 기록 (<span id="pickedCount">0</span>명)</h3>
+            <span id="historyHint" style="font-size: 0.85rem; color: var(--text-muted);">최근 당첨자 순으로 표시됩니다</span>
+          </div>
+          <div id="historyList" class="history-list">
+            <span class="history-empty">아직 뽑힌 학생이 없습니다.</span>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <!-- 토스트 알림 -->
+  <div id="toast" class="toast-container" role="status" aria-live="polite"></div>
+
+  <!-- 스크립트 연결: questions.js -> submit.js 순서 -->
+  <script src="questions.js"></script>
+  <script src="submit.js"></script>
+</body>
+</html>
